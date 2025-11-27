@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kids Play Area - Fun Zone</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+:root{
+  --bg1:#04193a;
+  --bg2:#0a2b5a;
+  --bubble:#00eaff;
+  --accent:#ffdd57;
+  --card-bg:rgba(255,255,255,0.08);
+}
+body{
+  background:radial-gradient(circle at 30% 20%, var(--bg2), var(--bg1));
+  color:white;
+  font-family:Poppins, sans-serif;
+  overflow-x:hidden;
+}
+
+/* Floating bubbles */
+.bubble {
+  position:absolute;
+  bottom:-100px;
+  background:var(--bubble);
+  border-radius:50%;
+  opacity:0.5;
+  animation: rise 12s infinite ease-in;
+}
+@keyframes rise{
+  0%{transform:translateY(0) scale(0.5);opacity:0.5;}
+  50%{opacity:1;}
+  100%{transform:translateY(-120vh) scale(1.1);opacity:0;}
+}
+
+/* Navbar */
+.navbar{
+  background:rgba(0,0,0,0.2);
+  backdrop-filter:blur(10px);
+  padding:10px 20px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.navbar-brand{
+  font-weight:800;
+  font-size:22px;
+  color:#00eaff !important;
+}
+
+/* Hero */
+.hero{
+  text-align:center;
+  padding:90px 20px 60px;
+  position:relative;
+}
+.hero h1{
+  font-size:58px;
+  font-weight:800;
+  background:linear-gradient(90deg,#00eaff,#ffdd57);
+  -webkit-background-clip:text;
+  color:transparent;
+  animation:glow 2s ease-in-out infinite alternate;
+}
+@keyframes glow{
+  from{text-shadow:0 0 10px #00eaff;}
+  to{text-shadow:0 0 30px #ffdd57;}
+}
+.hero p{
+  color:#e0faff;
+  font-size:18px;
+  margin-top:10px;
+}
+
+/* Cards */
+.section-cards{
+  padding:60px 0;
+}
+.card-fun{
+  background:var(--card-bg);
+  border-radius:20px;
+  overflow:hidden;
+  transition:transform .4s, box-shadow .4s;
+  border:1px solid rgba(255,255,255,0.05);
+  backdrop-filter:blur(6px);
+}
+.card-fun:hover{
+  transform:translateY(-12px) scale(1.03);
+  box-shadow:0 18px 40px rgba(0,234,255,0.15);
+}
+.card-fun img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+.card-body{
+  text-align:center;
+  padding:18px;
+}
+.card-body h5{
+  color:var(--accent);
+  font-weight:700;
+}
+.card-body p{
+  font-size:14px;
+  color:#dffaff;
+}
+.btn-fun{
+  background:linear-gradient(90deg,#00eaff,#92fe9d);
+  border:none;
+  color:#022;
+  font-weight:700;
+  padding:7px 18px;
+  border-radius:8px;
+}
+
+/* Footer */
+footer{
+  background:#021024;
+  color:#aef6ff;
+  text-align:center;
+  padding:40px 0;
+  margin-top:40px;
+}
+
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><i class="fa-solid fa-rocket"></i> Kids Play Area</a>
+  </div>
+</nav>
+
+
+<!-- PLAYZONE SHARED CAROUSEL - inserted by assistant -->
+<style>
+#playzoneCarousel { height: 100vh; }
+#playzoneCarousel .carousel-item { height: 100vh; }
+#playzoneCarousel .carousel-item img { object-fit: cover; height: 100vh; width:100%; filter: brightness(0.75); }
+#playzoneCarousel .carousel-caption { bottom: 20%; transform: translateY(0%); }
+#playzoneCarousel .carousel-caption h2 { font-size: 48px; font-weight:800; text-shadow:0 6px 30px rgba(0,0,0,0.6); }
+@media (max-width:768px){ #playzoneCarousel .carousel-caption h2 { font-size: 28px; } }
+</style>
+
+<div id="playzoneCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3500">
+  <div class="carousel-inner">
+
+    <div class="carousel-item active">
+      <img src="Forbidden-Territory.jpg" alt="Adventure Rides"></div>
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Adventure Rides</h2><p>Adventure Rides — Play Zone</p>
+      </div>
+    </div>
+    
+    <div class="carousel-item">
+       <div class="img-wrap"><img src="future-digital-technology-cyber-virtual-260nw-2028990734.webp" alt="VR Gaming"></div>
+      <div class="carousel-caption d-none d-md-block">
+        <h2>VR Gaming</h2><p>VR Gaming — Play Zone</p>
+      </div>
+    </div>
+    
+    <div class="carousel-item">
+     <div class="img-wrap"><img src="images.jpeg" alt="Food Court"></div>
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Food Court</h2><p>Food Court — Play Zone</p>
+      </div>
+    </div>
+    
+    <div class="carousel-item">
+       <div class="img-wrap"><img src="images (1).jpeg" alt="Arcade"></div>
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Arcade Arena</h2><p>Arcade Arena — Play Zone</p>
+      </div>
+    </div>
+    
+    <div class="carousel-item">
+        <div class="img-wrap"><img src="istockphoto-1370547889-612x612.jpg" alt="Bowling"></div>
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Bowling Alley</h2><p>Bowling Alley — Play Zone</p>
+      </div>
+    </div>
+    
+    <div class="carousel-item">
+       <div class="img-wrap"><img src="53e5ddf660aa38611dd18d14d4f2a84d.jpg" alt="Kids Area"></div>
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Kids Play Area</h2><p>Kids Play Area — Play Zone</p>
+      </div>
+    </div>
+    
+    <div class="carousel-item">
+        <div class="img-wrap"><img src="images (2).jpeg" alt="Laser Tag"></div>
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Laser Tag</h2><p>Laser Tag — Play Zone</p>
+      </div>
+    </div>
+    
+    <div class="carousel-item">
+     
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Mini Golf</h2><p>Mini Golf — Play Zone</p>
+      </div>
+    </div>
+    
+    <div class="carousel-item">
+     <div class="img-wrap"><img src="images (3).jpeg" alt="Mini Golf"></div>
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Climbing Wall</h2><p>Climbing Wall — Play Zone</p>
+      </div>
+    </div>
+    
+    <div class="carousel-item">
+       <div class="img-wrap"><img src="images (5).jpeg" alt="Dance Floor"></div>
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Dancing Floor</h2><p>Dancing Floor — Play Zone</p>
+      </div>
+    </div>
+    
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#playzoneCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#playzoneCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+  </button>
+  <div class="carousel-indicators">
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="0" class="active"></button>
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="1"></button>
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="2"></button>
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="3"></button>
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="4"></button>
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="5"></button>
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="6"></button>
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="7"></button>
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="8"></button>
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="9"></button>
+
+  </div>
+</div>
+<!-- /PLAYZONE SHARED CAROUSEL -->
+
+
+
+
+<!-- Hero -->
+<section class="hero">
+  <h1>Welcome to the Kids Play Area</h1>
+  <p>Jump, slide, paint, and explore — fun never ends here!</p>
+</section>
+
+<!-- Bubble animation -->
+<script>
+for(let i=0;i<18;i++){
+  let size=Math.random()*60+20;
+  let bubble=document.createElement('div');
+  bubble.classList.add('bubble');
+  bubble.style.width=size+'px';
+  bubble.style.height=size+'px';
+  bubble.style.left=Math.random()*100+'%';
+  bubble.style.animationDelay=Math.random()*10+'s';
+  document.body.appendChild(bubble);
+}
+</script>
+
+<!-- Cards -->
+<section class="section-cards">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- 1 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-fun">
+          <img src="kid play area 1.webp" alt="">
+          <div class="card-body">
+            <h5>Slides Zone</h5>
+            <p>Colorful slides and mini tunnels that bring laughter to every kid!</p>
+            <button class="btn-fun">Read More</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-fun">
+          <img src="kid play area 2.jpeg" alt="">
+          <div class="card-body">
+            <h5>Ball Pit Fun</h5>
+            <p>Dive into thousands of bright balls — safe and joyful experience.</p>
+            <button class="btn-fun">Read More</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-fun">
+          <img src="kid play area 3.jpeg" alt="">
+          <div class="card-body">
+            <h5>Art & Painting</h5>
+            <p>Let creativity shine with paints, crafts, and mini canvas art!</p>
+            <button class="btn-fun">Read More</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-fun">
+          <img src="kid play area 4.jpeg" alt="">
+          <div class="card-body">
+            <h5>LEGO Building</h5>
+            <p>Build cities, cars, and castles — endless fun with colorful blocks.</p>
+            <button class="btn-fun">Read More</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-fun">
+          <img src="kid play area 5.jpeg" alt="">
+          <div class="card-body">
+            <h5>Sand Play</h5>
+            <p>Soft sand, mini tools, and imagination at work — indoor beach joy!</p>
+            <button class="btn-fun">Read More</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-fun">
+          <img src="kid play area 7.jpeg" alt="">
+          <div class="card-body">
+            <h5>Soft Toys Zone</h5>
+            <p>Hug, cuddle and smile — plush fun for the youngest visitors.</p>
+            <button class="btn-fun">Read More</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-fun">
+          <img src="kid play area 8.jpg" alt="">
+          <div class="card-body">
+            <h5>Mini Rides</h5>
+            <p>Exciting, gentle rides designed especially for little adventurers.</p>
+            <button class="btn-fun">Read More</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-fun">
+          <img src="kid play area.9.jpeg" alt="">
+          <div class="card-body">
+            <h5>Reading Corner</h5>
+            <p>Soft cushions, colorful books — a cozy spot for young readers.</p>
+            <button class="btn-fun">Read More</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-fun">
+          <img src="kid play area correction.jpg" alt="">
+          <div class="card-body">
+            <h5>Music Zone</h5>
+            <p>Drums, xylophones, and beats — where kids discover rhythm!</p>
+            <button class="btn-fun">Read More</button>
+          </div>
+        </div>
+      </div>
+
+     
+<footer>
+  <p>© 2025 Fun Zone | Designed by Aptech e Project Team</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

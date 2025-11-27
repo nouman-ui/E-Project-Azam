@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Events – Fun Zone</title>
+
+<style>
+    body{
+        margin:0;
+        font-family:"Poppins", sans-serif;
+        background:#000814;
+        color:white;
+        overflow-x:hidden;
+    }
+
+    /* 🔥 FULL FIREWORK CANVAS */
+    canvas {
+        position: fixed;
+        top:0;
+        left:0;
+        width:100vw;
+        height:100vh;
+        z-index:-1;
+    }
+
+    /* HEADER */
+    .header{
+        text-align:center;
+        padding:60px 20px 20px;
+        animation: fade 2s ease;
+    }
+    @keyframes fade{
+        from{opacity:0;}
+        to{opacity:1;}
+    }
+
+    .header h1{
+        font-size:60px;
+        font-weight:800;
+        text-shadow:0 0 25px #ff00e1, 0 0 40px #00e5ff;
+        animation: glow 2s ease-in-out infinite alternate;
+    }
+    @keyframes glow{
+        from{ text-shadow:0 0 15px #ff00e1; }
+        to{ text-shadow:0 0 35px #00d9ff; }
+    }
+
+    .header p{
+        font-size:22px;
+        opacity:0.8;
+    }
+
+    /* EVENT CARDS */
+    .events{
+        margin:50px auto;
+        max-width:1200px;
+        display:flex;
+        justify-content:center;
+        flex-wrap:wrap;
+        gap:30px;
+    }
+    .event-card{
+        width:330px;
+        background:#001d3d;
+        border-radius:18px;
+        padding:20px;
+        box-shadow:0 0 20px rgba(0,200,255,0.3);
+        transition:0.4s;
+        animation: rise 1.6s ease;
+        cursor:pointer;
+        position:relative;
+        overflow:hidden;
+    }
+
+    @keyframes rise{
+        from{transform:translateY(40px); opacity:0;}
+        to{transform:translateY(0); opacity:1;}
+    }
+
+    .event-card:hover{
+        transform:scale(1.07);
+        box-shadow:0 0 35px rgba(0,255,255,0.8);
+    }
+
+    .event-card img{
+        width:100%;
+        border-radius:12px;
+        margin-bottom:12px;
+    }
+
+    .event-card h3{
+        font-size:24px;
+        margin:10px 0 5px;
+        color:#00d4ff;
+    }
+
+    .event-card p{
+        font-size:15px;
+        opacity:0.8;
+    }
+
+    /* EVENT TIME BOX */
+    .time-box{
+        margin:50px auto;
+        text-align:center;
+        padding:30px;
+        max-width:700px;
+        background:#002855;
+        border-radius:18px;
+        box-shadow:0 0 25px rgba(0,180,255,0.5);
+        animation: glowBox 2s infinite alternate ease-in-out;
+    }
+
+    @keyframes glowBox{
+        from{box-shadow:0 0 15px rgba(0,255,255,0.4);}
+        to{box-shadow:0 0 35px rgba(0,255,255,0.9);}
+    }
+
+    .time-box h2{
+        font-size:32px;
+        color:#00eaff;
+    }
+
+    .time-box p{
+        font-size:18px;
+        opacity:0.9;
+    }
+
+    /* BUTTON */
+    .btn{
+        background:#00d4ff;
+        padding:12px 28px;
+        font-size:18px;
+        border:none;
+        border-radius:10px;
+        margin-top:12px;
+        cursor:pointer;
+        color:#001d3d;
+        font-weight:600;
+        transition:0.3s;
+    }
+    .btn:hover{
+        background:white;
+        transform:scale(1.1);
+    }
+
+</style>
+</head>
+<body>
+
+<!-- 🔥 FIREWORK CANVAS -->
+<canvas id="firework"></canvas>
+
+<!-- TITLE AREA -->
+<div class="header">
+    <h1>SPECIAL EVENT NIGHT</h1>
+    <p>Music • Lights • Carnival • Fireworks • Food • Entertainment</p>
+</div>
+
+<!-- EVENT TIMINGS -->
+<div class="time-box">
+    <h2>Event Timing</h2>
+    <p>Start: 7:00 PM</p>
+    <p>Gates Close: 11:59 PM</p>
+    <p>Special Midnight Fireworks Show ✨</p>
+    <a href="ticket .html">
+    <button class="btn">BOOK YOUR TICKET</button>
+</a>
+</div>
+
+<!-- EVENT CARDS -->
+<div class="events">
+
+    <div class="event-card">
+        <img src="final 1.jfif">
+        <h3>Fireworks Show</h3>
+        <p>Spectacular fireworks every hour with music sync.</p>
+    </div>
+
+    <div class="event-card">
+        <img src="final 3.webp">
+        <h3>Music Night</h3>
+        <p>Live DJ & special dance performances.</p>
+    </div>
+
+    <div class="event-card">
+        <img src="final 2.webp">
+        <h3>Food Festival</h3>
+        <p>30+ stalls & theme menu available for visitors.</p>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer" style="text-align:center; margin-bottom:40px; opacity:0.7;">
+    © 2025 Fun Zone Special Event | Aptech Garden Center
+</div>
+
+
+<!--  FIREWORK JAVASCRIPT -->
+<script>
+const canvas = document.getElementById("firework");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let fireworks = [];
+
+class Firework {
+    constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = canvas.height;
+        this.targetY = Math.random() * (canvas.height / 2);
+        this.speed = 6;
+        this.particles = [];
+    }
+
+    update() {
+        if (this.y > this.targetY) {
+            this.y -= this.speed;
+        } else {
+            for (let i = 0; i < 40; i++) {
+                this.particles.push(new Particle(this.x, this.y));
+            }
+            return true;
+        }
+        return false;
+    }
+
+    draw() {
+        ctx.fillStyle = "white";
+        ctx.fillRect(this.x, this.y, 3, 3);
+    }
+}
+
+class Particle {
+    constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.speedX = (Math.random() - 0.5) * 6;
+        this.speedY = (Math.random() - 0.5) * 6;
+        this.life = 100;
+        this.color =
+            "hsl(" + Math.floor(Math.random() * 360) + ",100%,60%)";
+    }
+
+    update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        this.life--;
+    }
+
+    draw() {
+        ctx.globalAlpha = this.life / 100;
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+    }
+}
+
+function loop() {
+    ctx.fillStyle = "rgba(0,0,0,0.2)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    if (Math.random() < 0.08) {
+        fireworks.push(new Firework());
+    }
+
+    fireworks = fireworks.filter(fw => {
+        if (!fw.update()) {
+            fw.draw();
+            return true;
+        } else {
+            return false;
+        }
+    });
+
+    fireworks.forEach(fw => {
+        fw.particles.forEach(p => {
+            p.update();
+            p.draw();
+        });
+    });
+
+    requestAnimationFrame(loop);
+}
+
+loop();
+</script>
+
+</body>
+</html>

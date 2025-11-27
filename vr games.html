@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VR Games - Play Zone</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+:root{
+  --bg1:#010018;
+  --bg2:#0b0046;
+  --neon1:#00f7ff;
+  --neon2:#b700ff;
+  --card-bg:rgba(255,255,255,0.06);
+}
+body{
+  background:linear-gradient(180deg, var(--bg1), var(--bg2));
+  color:white;
+  font-family:Poppins, sans-serif;
+  overflow-x:hidden;
+}
+
+/* Neon Grid Background Animation */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(0,247,255,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,247,255,0.08) 1px, transparent 1px);
+  background-size:60px 60px;
+  animation:moveGrid 15s linear infinite;
+  z-index:-2;
+}
+@keyframes moveGrid{
+  0%{background-position:0 0,0 0;}
+  100%{background-position:60px 60px,60px 60px;}
+}
+
+/* Glow overlay */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at center, rgba(183,0,255,0.1), transparent 70%);
+  z-index:-1;
+}
+
+/* Navbar */
+.navbar{
+  background:rgba(0,0,0,0.25);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.navbar-brand{
+  font-weight:800;
+  font-size:22px;
+  color:var(--neon1)!important;
+}
+
+/* Hero */
+.hero{
+  text-align:center;
+  padding:90px 20px 60px;
+  position:relative;
+}
+.hero h1{
+  font-size:54px;
+  font-weight:800;
+  text-transform:uppercase;
+  background:linear-gradient(90deg,var(--neon1),var(--neon2));
+  -webkit-background-clip:text;
+  color:transparent;
+  animation:glowText 2s ease-in-out infinite alternate;
+}
+@keyframes glowText{
+  from{text-shadow:0 0 20px var(--neon1);}
+  to{text-shadow:0 0 40px var(--neon2);}
+}
+.hero p{
+  color:#d6faff;
+  font-size:18px;
+  margin-top:10px;
+}
+
+/* VR beam animation */
+.vr-line{
+  position:absolute;
+  height:3px;
+  background:linear-gradient(90deg,var(--neon1),var(--neon2));
+  width:100%;
+  top:50%;
+  left:-100%;
+  animation:beamMove 5s linear infinite;
+}
+@keyframes beamMove{
+  0%{left:-100%;}
+  100%{left:100%;}
+}
+
+/* Cards */
+.section-cards{
+  padding:60px 0;
+}
+.card-vr{
+  background:var(--card-bg);
+  border-radius:18px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.07);
+  box-shadow:0 0 30px rgba(0,247,255,0.08);
+  transition:transform .4s, box-shadow .4s;
+  position:relative;
+}
+.card-vr:hover{
+  transform:translateY(-10px) scale(1.03);
+  box-shadow:0 0 40px rgba(183,0,255,0.25);
+}
+.card-vr img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  filter:brightness(0.85);
+  transition:filter .4s;
+}
+.card-vr:hover img{filter:brightness(1);}
+.card-body{
+  text-align:center;
+  padding:18px;
+}
+.card-body h5{
+  color:var(--neon1);
+  font-weight:700;
+  text-shadow:0 0 10px rgba(0,247,255,0.3);
+}
+.card-body p{
+  font-size:14px;
+  color:#d6faff;
+}
+.btn-vr{
+  background:linear-gradient(90deg,var(--neon1),var(--neon2));
+  border:none;
+  color:#020010;
+  font-weight:700;
+  padding:7px 18px;
+  border-radius:10px;
+  box-shadow:0 0 15px rgba(0,247,255,0.25);
+}
+
+/* Footer */
+footer{
+  background:#030026;
+  text-align:center;
+  color:#bffcff;
+  padding:40px 0;
+  margin-top:60px;
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><i class="fa-solid fa-vr-cardboard"></i> VR Games</a>
+  </div>
+</nav>
+
+
+<!-- PLAYZONE SHARED CAROUSEL - inserted by assistant -->
+<style>
+#playzoneCarousel { height: 100vh; }
+#playzoneCarousel .carousel-item { height: 100vh; }
+#playzoneCarousel .carousel-item img { object-fit: cover; height: 100vh; width:100%; filter: brightness(0.75); }
+#playzoneCarousel .carousel-caption { bottom: 20%; transform: translateY(0%); }
+#playzoneCarousel .carousel-caption h2 { font-size: 48px; font-weight:800; text-shadow:0 6px 30px rgba(0,0,0,0.6); }
+@media (max-width:768px){ #playzoneCarousel .carousel-caption h2 { font-size: 28px; } }
+</style>
+<div id="playzoneCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3500">
+  <div class="carousel-inner">
+
+    <div class="carousel-item active">
+      <img src="Forbidden-Territory.jpg" alt="Adventure Rides"></div>
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Adventure Rides</h2><p>Adventure Rides — Play Zone</p>
+      </div>
+    </div>
+    
+    <div class="carousel-item">
+       <div class="img-wrap"><img src="future-digital-technology-cyber-virtual-260nw-2028990734.webp" alt="VR Gaming"></div>
+      <div class="carousel-caption d-none d-md-block">
+        <h2>VR Gaming</h2><p>VR Gaming — Play Zone</p>
+      </div>
+    </div>
+    
+    <div class="carousel-item">
+     <div class="img-wrap"><img src="images.jpeg" alt="Food Court"></div>
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Food Court</h2><p>Food Court — Play Zone</p>
+      </div>
+    </div>
+    
+    <div class="carousel-item">
+       <div class="img-wrap"><img src="images (1).jpeg" alt="Arcade"></div>
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Arcade Arena</h2><p>Arcade Arena — Play Zone</p>
+      </div>
+    </div>
+    
+    <div class="carousel-item">
+        <div class="img-wrap"><img src="istockphoto-1370547889-612x612.jpg" alt="Bowling"></div>
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Bowling Alley</h2><p>Bowling Alley — Play Zone</p>
+      </div>
+    </div>
+    
+    <div class="carousel-item">
+       <div class="img-wrap"><img src="53e5ddf660aa38611dd18d14d4f2a84d.jpg" alt="Kids Area"></div>
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Kids Play Area</h2><p>Kids Play Area — Play Zone</p>
+      </div>
+    </div>
+    
+    <div class="carousel-item">
+        <div class="img-wrap"><img src="images (2).jpeg" alt="Laser Tag"></div>
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Laser Tag</h2><p>Laser Tag — Play Zone</p>
+      </div>
+    </div>
+    
+    <div class="carousel-item">
+     
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Mini Golf</h2><p>Mini Golf — Play Zone</p>
+      </div>
+    </div>
+    
+    <div class="carousel-item">
+     <div class="img-wrap"><img src="images (3).jpeg" alt="Mini Golf"></div>
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Climbing Wall</h2><p>Climbing Wall — Play Zone</p>
+      </div>
+    </div>
+    
+    <div class="carousel-item">
+       <div class="img-wrap"><img src="images (5).jpeg" alt="Dance Floor"></div>
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Dancing Floor</h2><p>Dancing Floor — Play Zone</p>
+      </div>
+    </div>
+    
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#playzoneCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#playzoneCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+  </button>
+  <div class="carousel-indicators">
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="0" class="active"></button>
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="1"></button>
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="2"></button>
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="3"></button>
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="4"></button>
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="5"></button>
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="6"></button>
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="7"></button>
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="8"></button>
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="9"></button>
+
+  </div>
+</div>
+<!-- /PLAYZONE SHARED CAROUSEL -->
+
+
+
+
+<section class="hero">
+  <h1>Virtual Reality Zone</h1>
+  <p>Step into another world — the future of gaming starts here!</p>
+  <div class="vr-line"></div>
+</section>
+
+<section class="section-cards">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- 1 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-vr">
+          <img src="vr games 1.jpg" alt="">
+          <div class="card-body">
+            <h5>VR Racing</h5>
+            <p>Speed through neon cities and futuristic tracks in full VR motion!</p>
+            <button class="btn-vr">Play Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-vr">
+          <img src="vr games 2.jpeg" alt="">
+          <div class="card-body">
+            <h5>Zombie Survival</h5>
+            <p>Grab your blaster and survive waves of zombies in this intense VR battle.</p>
+            <button class="btn-vr">Play Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-vr">
+          <img src="vr games 3.jpeg" alt="">
+          <div class="card-body">
+            <h5>Space Explorer</h5>
+            <p>Float through galaxies, repair ships, and discover cosmic mysteries!</p>
+            <button class="btn-vr">Play Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-vr">
+          <img src="vr games 4.jpeg" alt="">
+          <div class="card-body">
+            <h5>VR Shooter Arena</h5>
+            <p>Team up or go solo in a 360° laser-blasting VR environment!</p>
+            <button class="btn-vr">Play Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-vr">
+          <img src="vr games 5.jpg" alt="">
+          <div class="card-body">
+            <h5>Horror Escape</h5>
+            <p>Trapped in a haunted virtual mansion — will you find the exit?</p>
+            <button class="btn-vr">Play Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-vr">
+          <img src="vr games 6.jpeg" alt="">
+          <div class="card-body">
+            <h5>VR Sports Arena</h5>
+            <p>Compete in boxing, tennis, and archery — all in virtual reality!</p>
+            <button class="btn-vr">Play Now</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Play Zone | VR Games — Designed by Aptech e Project</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery – Fun Zone</title>
+
+<style>
+    body{
+        margin:0;
+        font-family:'Poppins', sans-serif;
+        background: linear-gradient(180deg,#001f3f,#0074D9);
+        color:white;
+        overflow-x:hidden;
+    }
+
+    /* Header */
+    .header{
+        text-align:center;
+        padding:60px 20px;
+        animation: fadeDown 1.2s ease;
+    }
+    .header h1{
+        font-size:45px;
+        letter-spacing:3px;
+    }
+    .header p{
+        font-size:18px;
+        opacity:0.8;
+        margin-top:10px;
+    }
+
+    @keyframes fadeDown{
+        0%{opacity:0; transform:translateY(-40px);}
+        100%{opacity:1; transform:translateY(0);}
+    }
+
+    /* Gallery Grid */
+    .gallery{
+        max-width:1200px;
+        margin:auto;
+        padding:20px;
+        display:grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap:18px;
+    }
+
+    .box{
+        position: relative;
+        overflow: hidden;
+        border-radius:15px;
+        cursor:pointer;
+        transform:scale(0.9);
+        opacity:0;
+        animation: fadeIn 1.2s forwards;
+    }
+
+    .box img{
+        width:100%;
+        height:230px;
+        object-fit:cover;
+        transition:0.4s;
+    }
+
+    .box:hover img{
+        transform:scale(1.15);
+        filter:brightness(1.2);
+    }
+
+    @keyframes fadeIn{
+        to{ opacity:1; transform:scale(1);}
+    }
+
+    /* Image Title Overlay */
+    .title{
+        position:absolute;
+        bottom:0;
+        width:100%;
+        padding:12px;
+        background:rgba(0,0,0,0.55);
+        text-align:center;
+        font-size:16px;
+        letter-spacing:1px;
+    }
+
+    /* Lightbox */
+    .lightbox{
+        position:fixed;
+        top:0; left:0;
+        width:100%; height:100%;
+        background:rgba(0,0,0,0.9);
+        display:none;
+        justify-content:center;
+        align-items:center;
+        z-index:999;
+    }
+
+    .lightbox img{
+        width:80%;
+        max-width:900px;
+        border-radius:15px;
+        animation: zoom 0.5s ease;
+    }
+
+    @keyframes zoom{
+        0%{ transform:scale(0.5); opacity:0; }
+        100%{ transform:scale(1); opacity:1; }
+    }
+
+    .close{
+        position:absolute;
+        top:20px;
+        right:30px;
+        font-size:40px;
+        cursor:pointer;
+        color:white;
+    }
+
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+    <h1>FUN ZONE GALLERY</h1>
+    <p>Beautiful Gardening • Park Views • Rides • Family Fun Moments</p>
+</div>
+
+<!-- GALLERY GRID -->
+<div class="gallery">
+
+    <!-- Gardening -->
+    <div class="box" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6" />
+        <div class="title">Garden Flowers</div>
+    </div>
+
+    <div class="box" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b" />
+        <div class="title">Beautiful Greenery</div>
+    </div>
+
+    <!-- Park Area -->
+    <div class="box" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077" />
+        <div class="title">Park Walking Track</div>
+    </div>
+
+    <div class="box" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70" />
+        <div class="title">Family Sitting Area</div>
+    </div>
+
+    <!-- Fun Zone Theme -->
+    <div class="box" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1504196606672-aef5c9cefc92" />
+        <div class="title">Theme Park Ride</div>
+    </div>
+
+    <div class="box" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1583241801899-cd89aa7e58c0" />
+        <div class="title">Evening Lights</div>
+    </div>
+
+    <div class="box" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad" />
+        <div class="title">Adventure Zone</div>
+    </div>
+
+    <div class="box" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1520256862855-398228c41684" />
+        <div class="title">Fun Wheel</div>
+    </div>
+
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+    <span class="close" onclick="closeLightbox()">&times;</span>
+    <img id="lightbox-img">
+</div>
+
+<script>
+    function openLightbox(box){
+        let img = box.querySelector("img").src;
+        document.getElementById("lightbox-img").src = img;
+        document.getElementById("lightbox").style.display = "flex";
+    }
+    function closeLightbox(){
+        document.getElementById("lightbox").style.display = "none";
+    }
+</script>
+
+</body>
+</html>

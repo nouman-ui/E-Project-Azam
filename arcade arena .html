@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arcade Area - Play Zone</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<style>
+:root {
+  --neon1: #ff00ff;
+  --neon2: #00ffff;
+  --bg1: #02001a;
+  --bg2: #250045;
+  --card-bg: rgba(255,255,255,0.08);
+}
+body {
+  background: radial-gradient(circle at center, var(--bg2), var(--bg1));
+  font-family: Poppins, sans-serif;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* Background Animation */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 10% 20%, rgba(255,0,255,0.15), transparent 70%),
+              radial-gradient(circle at 90% 80%, rgba(0,255,255,0.15), transparent 70%);
+  animation: floatLights 8s infinite alternate;
+  z-index: -1;
+}
+@keyframes floatLights {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.3); }
+}
+
+/* Neon line animation */
+.line-anim {
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--neon1), var(--neon2));
+  position: absolute;
+  top: 0;
+  left: -100%;
+  animation: moveLine 6s linear infinite;
+}
+@keyframes moveLine {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* Navbar */
+.navbar {
+  background: rgba(0,0,0,0.3);
+  backdrop-filter: blur(10px);
+}
+.navbar-brand {
+  font-weight: 800;
+  color: var(--neon2) !important;
+}
+
+/* Carousel */
+#playzoneCarousel {
+  height: 100vh;
+}
+#playzoneCarousel .carousel-item {
+  height: 100vh;
+}
+#playzoneCarousel .carousel-item img {
+  object-fit: cover;
+  height: 100vh;
+  width: 100%;
+  filter: brightness(0.75);
+}
+#playzoneCarousel .carousel-caption {
+  bottom: 20%;
+}
+#playzoneCarousel .carousel-caption h2 {
+  font-size: 48px;
+  font-weight: 800;
+  text-shadow: 0 6px 30px rgba(0,0,0,0.6);
+  background: linear-gradient(90deg, var(--neon1), var(--neon2));
+  -webkit-background-clip: text;
+  color: transparent;
+}
+@media (max-width:768px) {
+  #playzoneCarousel .carousel-caption h2 {
+    font-size: 28px;
+  }
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+  position: relative;
+}
+.hero h1 {
+  font-size: 50px;
+  font-weight: 900;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, var(--neon1), var(--neon2));
+  -webkit-background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 30px rgba(255,0,255,0.5);
+  animation: flicker 2s infinite alternate;
+}
+@keyframes flicker {
+  from { opacity: 1; }
+  to { opacity: 0.85; }
+}
+.hero p {
+  font-size: 18px;
+  color: #c8faff;
+  margin-top: 10px;
+}
+
+/* Cards */
+.section-cards {
+  padding: 60px 0;
+}
+.card-arcade {
+  background: var(--card-bg);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.4s, box-shadow 0.4s;
+  position: relative;
+  box-shadow: 0 0 20px rgba(0,255,255,0.15);
+}
+.card-arcade:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 0 30px rgba(255,0,255,0.4);
+}
+.card-arcade img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  filter: brightness(0.85);
+  transition: filter 0.4s;
+}
+.card-arcade:hover img {
+  filter: brightness(1);
+}
+.card-body {
+  text-align: center;
+  padding: 20px;
+}
+.card-body h5 {
+  color: var(--neon2);
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(0,255,255,0.3);
+}
+.card-body p {
+  color: #e2ffff;
+  font-size: 14px;
+}
+.btn-arcade {
+  background: linear-gradient(90deg, var(--neon1), var(--neon2));
+  border: none;
+  padding: 8px 18px;
+  color: #010010;
+  font-weight: 700;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(255,0,255,0.3);
+}
+
+/* Footer */
+footer {
+  background: #080026;
+  color: #bffcff;
+  text-align: center;
+  padding: 30px 0;
+  margin-top: 60px;
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><i class="fa-solid fa-gamepad"></i> Arcade Area</a>
+  </div>
+</nav>
+
+<!-- ✅ FIXED CAROUSEL -->
+<div id="playzoneCarousel" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+
+    <div class="carousel-item active">
+      <img src="Forbidden-Territory.jpg" alt="Adventure Rides">
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Adventure Rides</h2>
+        <p>Adventure Rides — Play Zone</p>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="future-digital-technology-cyber-virtual-260nw-2028990734.webp" alt="VR Gaming">
+      <div class="carousel-caption d-none d-md-block">
+        <h2>VR Gaming</h2>
+        <p>VR Gaming — Play Zone</p>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="images.jpeg" alt="Food Court">
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Food Court</h2>
+        <p>Food Court — Play Zone</p>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="images (1).jpeg" alt="Arcade">
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Arcade Arena</h2>
+        <p>Arcade Arena — Play Zone</p>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="istockphoto-1370547889-612x612.jpg" alt="Bowling">
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Bowling Alley</h2>
+        <p>Bowling Alley — Play Zone</p>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="53e5ddf660aa38611dd18d14d4f2a84d.jpg" alt="Kids Area">
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Kids Play Area</h2>
+        <p>Kids Play Area — Play Zone</p>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="images (2).jpeg" alt="Laser Tag">
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Laser Tag</h2>
+        <p>Laser Tag — Play Zone</p>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="images (3).jpeg" alt="Mini Golf">
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Mini Golf</h2>
+        <p>Mini Golf — Play Zone</p>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="images (5).jpeg" alt="Dance Floor">
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Dancing Floor</h2>
+        <p>Dancing Floor — Play Zone</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#playzoneCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#playzoneCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+  </button>
+
+  <!-- Indicators -->
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="2"></button>
+    <button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="3"></button>
+    <button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="4"></button>
+    <button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="5"></button>
+    <button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="6"></button>
+    <button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="7"></button>
+    <button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="8"></button>
+  </div>
+</div>
+<!-- ✅ END CAROUSEL -->
+
+<section class="hero">
+  <div class="line-anim"></div>
+  <h1>Arcade Zone</h1>
+  <p>Classic fun meets neon vibes — play, score, and glow!</p>
+</section>
+
+<section class="section-cards">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- Card 1 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="card-arcade">
+          <img src="arcade arena 1.jpeg" alt="">
+          <div class="card-body">
+            <h5>Air Hockey</h5>
+            <p>Fast-paced, glowing puck and lightning reflexes — the ultimate showdown!</p>
+            <button class="btn-arcade">Play Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="card-arcade">
+          <img src="arcade arena 2.jpeg" alt="">
+          <div class="card-body">
+            <h5>Basketball Arcade</h5>
+            <p>Hit the buzzer, shoot hoops, and chase your high score under neon lights!</p>
+            <button class="btn-arcade">Play Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="card-arcade">
+          <img src="arcade arena 3.jpeg" alt="">
+          <div class="card-body">
+            <h5>Claw Machine</h5>
+            <p>Grab awesome prizes in this retro classic filled with glowing surprises!</p>
+            <button class="btn-arcade">Play Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="card-arcade">
+          <img src="arcade arena 4.avif" alt="">
+          <div class="card-body">
+            <h5>Dance Floor</h5>
+            <p>Step up to the beat, follow the lights, and dance to win the crowd!</p>
+            <button class="btn-arcade">Play Now</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Play Zone | Arcade Area — Designed by Aptech e Project</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

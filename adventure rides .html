@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adventure Rides - Play Zone</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+:root{
+  --bg1:#060312;
+  --bg2:#0a0930;
+  --glow1:#ffae00;
+  --glow2:#ff005c;
+  --card-bg:rgba(255,255,255,0.05);
+}
+body{
+  background:radial-gradient(circle at top left,var(--bg2),var(--bg1));
+  color:white;
+  font-family:Poppins, sans-serif;
+  overflow-x:hidden;
+}
+
+/* Animated adventure gradient */
+@keyframes moveLight {
+  0% {background-position:0 0;}
+  100% {background-position:200% 0;}
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:linear-gradient(90deg,rgba(255,174,0,0.07),rgba(255,0,92,0.07));
+  background-size:200% 200%;
+  animation:moveLight 7s linear infinite;
+  z-index:-1;
+}
+
+/* Navbar */
+.navbar{
+  background:rgba(0,0,0,0.25);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,0.07);
+}
+.navbar-brand{
+  font-weight:800;
+  font-size:22px;
+  color:var(--glow1)!important;
+}
+
+/* Hero section */
+.hero{
+  text-align:center;
+  padding:90px 20px 60px;
+  position:relative;
+}
+.hero h1{
+  font-size:56px;
+  font-weight:800;
+  text-transform:uppercase;
+  background:linear-gradient(90deg,var(--glow1),var(--glow2));
+  -webkit-background-clip:text;
+  color:transparent;
+  animation:glowText 2s ease-in-out infinite alternate;
+}
+@keyframes glowText{
+  from{text-shadow:0 0 20px var(--glow1);}
+  to{text-shadow:0 0 40px var(--glow2);}
+}
+.hero p{
+  color:#fff3d4;
+  font-size:18px;
+  margin-top:10px;
+}
+
+/* Card styling */
+.section-cards{
+  padding:60px 0;
+}
+.card-adv{
+  background:var(--card-bg);
+  border-radius:18px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.08);
+  box-shadow:0 0 25px rgba(255,174,0,0.1);
+  transition:transform .4s, box-shadow .4s;
+  position:relative;
+}
+.card-adv:hover{
+  transform:translateY(-10px) scale(1.03);
+  box-shadow:0 0 40px rgba(255,0,92,0.25);
+}
+.card-adv img{
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  filter:brightness(0.85);
+  transition:filter .4s;
+}
+.card-adv:hover img{filter:brightness(1);}
+.card-body{
+  text-align:center;
+  padding:18px;
+}
+.card-body h5{
+  color:var(--glow1);
+  font-weight:700;
+  text-shadow:0 0 10px rgba(255,174,0,0.3);
+}
+.card-body p{
+  font-size:14px;
+  color:#fff5d6;
+}
+.btn-adv{
+  background:linear-gradient(90deg,var(--glow1),var(--glow2));
+  border:none;
+  color:#0d0310;
+  font-weight:700;
+  padding:7px 18px;
+  border-radius:10px;
+  box-shadow:0 0 15px rgba(255,174,0,0.25);
+}
+
+/* Moving adventure line */
+.adventure-line{
+  position:absolute;
+  height:3px;
+  background:linear-gradient(90deg,var(--glow1),var(--glow2));
+  width:100%;
+  top:50%;
+  left:-100%;
+  animation:moveLine 6s linear infinite;
+}
+@keyframes moveLine{
+  0%{left:-100%;}
+  100%{left:100%;}
+}
+
+/* Footer */
+footer{
+  background:#050419;
+  text-align:center;
+  color:#ffe9c0;
+  padding:40px 0;
+  margin-top:60px;
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><i class="fa-solid fa-mountain-sun"></i> Adventure Rides</a>
+  </div>
+</nav>
+
+
+<!-- PLAYZONE SHARED CAROUSEL - inserted by assistant -->
+<style>
+#playzoneCarousel { height: 100vh; }
+#playzoneCarousel .carousel-item { height: 100vh; }
+#playzoneCarousel .carousel-item img { object-fit: cover; height: 100vh; width:100%; filter: brightness(0.75); }
+#playzoneCarousel .carousel-caption { bottom: 20%; transform: translateY(0%); }
+#playzoneCarousel .carousel-caption h2 { font-size: 48px; font-weight:800; text-shadow:0 6px 30px rgba(0,0,0,0.6); }
+@media (max-width:768px){ #playzoneCarousel .carousel-caption h2 { font-size: 28px; } }
+</style>
+
+<div id="playzoneCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3500">
+  <div class="carousel-inner">
+<div class="carousel-item active">
+      <img src="Forbidden-Territory.jpg" alt="Adventure Rides"></div>
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Adventure Rides</h2><p>Adventure Rides — Play Zone</p>
+      </div>
+    </div>
+    
+    <div class="carousel-item">
+       <div class="img-wrap"><img src="future-digital-technology-cyber-virtual-260nw-2028990734.webp" alt="VR Gaming"></div>
+      <div class="carousel-caption d-none d-md-block">
+        <h2>VR Gaming</h2><p>VR Gaming — Play Zone</p>
+      </div>
+    </div>
+    
+    <div class="carousel-item">
+     <div class="img-wrap"><img src="images.jpeg" alt="Food Court"></div>
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Food Court</h2><p>Food Court — Play Zone</p>
+      </div>
+    </div>
+    
+    <div class="carousel-item">
+       <div class="img-wrap"><img src="images (1).jpeg" alt="Arcade"></div>
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Arcade Arena</h2><p>Arcade Arena — Play Zone</p>
+      </div>
+    </div>
+    
+    <div class="carousel-item">
+        <div class="img-wrap"><img src="istockphoto-1370547889-612x612.jpg" alt="Bowling"></div>
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Bowling Alley</h2><p>Bowling Alley — Play Zone</p>
+      </div>
+    </div>
+    
+    <div class="carousel-item">
+       <div class="img-wrap"><img src="53e5ddf660aa38611dd18d14d4f2a84d.jpg" alt="Kids Area"></div>
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Kids Play Area</h2><p>Kids Play Area — Play Zone</p>
+      </div>
+    </div>
+    
+    <div class="carousel-item">
+        <div class="img-wrap"><img src="images (2).jpeg" alt="Laser Tag"></div>
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Laser Tag</h2><p>Laser Tag — Play Zone</p>
+      </div>
+    </div>
+    
+    <div class="carousel-item">
+     
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Mini Golf</h2><p>Mini Golf — Play Zone</p>
+      </div>
+    </div>
+    
+    <div class="carousel-item">
+     <div class="img-wrap"><img src="images (3).jpeg" alt="Mini Golf"></div>
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Climbing Wall</h2><p>Climbing Wall — Play Zone</p>
+      </div>
+    </div>
+    
+    <div class="carousel-item">
+       <div class="img-wrap"><img src="images (5).jpeg" alt="Dance Floor"></div>
+      <div class="carousel-caption d-none d-md-block">
+        <h2>Dancing Floor</h2><p>Dancing Floor — Play Zone</p>
+      </div>
+    </div>
+    
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#playzoneCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#playzoneCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+  </button>
+  <div class="carousel-indicators">
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="0" class="active"></button>
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="1"></button>
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="2"></button>
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="3"></button>
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="4"></button>
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="5"></button>
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="6"></button>
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="7"></button>
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="8"></button>
+<button type="button" data-bs-target="#playzoneCarousel" data-bs-slide-to="9"></button>
+
+  </div>
+</div>
+<!-- /PLAYZONE SHARED CAROUSEL -->
+
+
+
+
+<section class="hero">
+  <h1>Thrill Meets Fun</h1>
+  <p>Ride the waves of excitement at Play Zone Adventure Arena!</p>
+  <div class="adventure-line"></div>
+</section>
+
+<section class="section-cards">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- 1 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-adv">
+          <img src="adventure rides 1.jpeg" alt="">
+          <div class="card-body">
+            <h5>Roller Coaster Rush</h5>
+            <p>Feel the wind and adrenaline on our wild roller coaster ride!</p>
+            <button class="btn-adv">Read More</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-adv">
+          <img src="adventure rides 2.webp" alt="">
+          <div class="card-body">
+            <h5>Bumper Cars</h5>
+            <p>Crash, spin, and laugh — pure family fun on wheels!</p>
+            <button class="btn-adv">Read More</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-adv">
+          <img src="adventure rides 3.jpeg" alt="">
+          <div class="card-body">
+            <h5>Zipline Adventure</h5>
+            <p>Fly above the park and feel the ultimate freedom of the skies!</p>
+            <button class="btn-adv">Read More</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-adv">
+          <img src="adventure rides 4.jpeg" alt="">
+          <div class="card-body">
+            <h5>Sky Swing</h5>
+            <p>Swing high under the open sky with breathtaking views below.</p>
+            <button class="btn-adv">Read More</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-adv">
+          <img src="adventure rides 5.webp" alt="">
+          <div class="card-body">
+            <h5>Haunted House</h5>
+            <p>Step into the dark corridors... if you dare 👻</p>
+            <button class="btn-adv">Read More</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-adv">
+          <img src="adventure rides 6.jpeg" alt="">
+          <div class="card-body">
+            <h5>Water Slide</h5>
+            <p>Cool off and scream your lungs out with our twisty water slides!</p>
+            <button class="btn-adv">Read More</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-adv">
+          <img src="adventure rides 7.jpeg" alt="">
+          <div class="card-body">
+            <h5>Mini Train Ride</h5>
+            <p>Perfect for kids — a scenic tour of the entire adventure park!</p>
+            <button class="btn-adv">Read More</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-adv">
+          <img src="adventure rides 8.jpeg" alt="">
+          <div class="card-body">
+            <h5>Free Fall Tower</h5>
+            <p>Experience the heart-stopping drop and pure excitement!</p>
+            <button class="btn-adv">Read More</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-adv">
+          <img src="adventure rides 9.jpeg" alt="">
+          <div class="card-body">
+            <h5>Go-Kart Race</h5>
+            <p>Race your friends in high-speed go-karts on our neon tracks!</p>
+            <button class="btn-adv">Read More</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card-adv">
+          <img src="adventure rides 10.jpg" alt="">
+          <div class="card-body">
+            <h5>Rope Course</h5>
+            <p>Climb, balance, and conquer heights in this daring obstacle zone.</p>
+            <button class="btn-adv">Read More</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Play Zone | Adventure Rides — Designed by Aptech e Project</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
